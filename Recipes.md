@@ -22,10 +22,17 @@ For more information about these steps, please follow the next [thread](https://
 
 Please see this [guide](https://support.nordvpn.com/hc/en-us/articles/20226600447633-How-to-log-in-to-NordVPN-on-Linux-devices-without-a-GUI).
 
-**Tip**: After the nordvpn installation, if you want normal access to your RaspberryPi, you should need disable the firewall:
+After the nordvpn installation, if you want normal access to your RaspberryPi, you should need add somo ports, like this:
 
 ```bash
-nordvpn set firewall off
+nordvpn whitelist add port 22
+nordvpn whitelist add port 67
+```
+
+and, if you want enable the VPN for instance with your Hotspot network, you should add it too, like this:
+
+```bash
+nordvpn add subnet 10.42.0.0/24
 ```
 
 ### Pilauncher config:
