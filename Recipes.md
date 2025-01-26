@@ -35,6 +35,34 @@ and, if you want enable the VPN for instance with your Hotspot network, you shou
 nordvpn add subnet 10.42.0.0/24
 ```
 
+The settings on nordvpn should be like this:
+
+```python
+$ nordvpn settings
+Technology: NORDLYNX
+Firewall: enabled
+Firewall Mark: 0xe1f1
+Routing: enabled
+Analytics: enabled
+Kill Switch: disabled
+Threat Protection Lite: disabled
+Notify: enabled
+Tray: enabled
+Auto-connect: disabled
+IPv6: disabled
+Meshnet: disabled
+DNS: disabled
+LAN Discovery: disabled
+Virtual Location: enabled
+Post-quantum VPN: disabled
+Allowlisted ports:
+       22 (UDP|TCP)
+       67 (UDP|TCP)
+       80 (UDP|TCP)
+Allowlisted subnets:
+	10.42.0.0/24
+```
+
 ### Pilauncher config:
 
 You should have some lines like this in your apps.yml file:
