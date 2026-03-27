@@ -1,13 +1,13 @@
 
 Here, some examples of full implementations using Pilauncher. Please feels free to contribute with more recipes.
 
-## Wi-Fi Hotspot and NordVPN
+## Wi-Fi Hostspot and NordVPN
 
-This hotspot command enable by default a hotspot running over WiFi, and uses the ethernet cable to go out. Alternative you able to launch the VPN command, for instance using Nordvpn CLI, to enable it with this hotspot.
+This hostspot command enable by default a hostspot running over WiFi, and uses the ethernet cable to go out. Alternative you able to launch the VPN command, for instance using Nordvpn CLI, to enable it with this hostspot.
 
 **Steps:**
 
-### Hotspot creation:
+### Hostspot creation:
 
 ```bash
 nmcli con add type wifi ifname wlan0 con-name Hostspot autoconnect yes ssid Hostspot
@@ -16,6 +16,7 @@ nmcli con modify Hostspot wifi-sec.key-mgmt wpa-psk
 nmcli con modify Hostspot wifi-sec.psk "veryveryhardpassword1234"
 nmcli con up Hostspot
 ```
+
 For more information about these steps, please follow the next [thread](https://gist.github.com/narate/d3f001c97e1c981a59f94cd76f041140)
 
 ### Norvpn installation:
@@ -29,7 +30,7 @@ nordvpn whitelist add port 22
 nordvpn whitelist add port 67
 ```
 
-and, if you want enable the VPN for instance with your Hotspot network, you should add it too, like this:
+and, if you want enable the VPN for instance with your Hostspot network, you should add it too, like this:
 
 ```bash
 nordvpn add subnet 10.42.0.0/24
@@ -41,18 +42,18 @@ You should have some lines like this in your apps.yml file:
 
 ```yml
 ---
-HOTSPOT:
+HOSTSPOT:
   Info:
-    l1: sudo nmcli c show Hotspot | grep STATE | awk '{print "stat:",$2}'
-    l2: sudo nmcli c show Hotspot | grep 'wireless.ssid' | awk '{print "ssid:",$2}'
+    l1: sudo nmcli c show Hostspot | grep STATE | awk '{print "stat:",$2}'
+    l2: sudo nmcli c show Hostspot | grep 'wireless.ssid' | awk '{print "ssid:",$2}'
     l3: sudo nmcli c show eth0 | grep ADDRESS | awk '{print "eth0:",$2}'
-    l4: sudo nmcli c show Hotspot | grep ADDRESS | awk '{print "wln0:",$2}'
-  Hotspot Off:
-    cmd: sudo nmcli con down Hotspot
-  Hotspot On:
-    cmd: sudo nmcli con up Hotspot
+    l4: sudo nmcli c show Hostspot | grep ADDRESS | awk '{print "wln0:",$2}'
+  Hostspot Off:
+    cmd: sudo nmcli con down Hostspot
+  Hostspot On:
+    cmd: sudo nmcli con up Hostspot
   Status:
-    cmd: nmcli c show --active | grep wlan0 | awk '{if(/Hotspot/) print "ready on",$4}'
+    cmd: nmcli c show --active | grep wlan0 | awk '{if(/Hostspot/) print "ready on",$4}'
   Back:
     cmd: back
 
@@ -76,10 +77,4 @@ VPN:
   Back:
     cmd: back
 
-``` 
-
-
-
-
-
-
+```
