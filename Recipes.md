@@ -10,11 +10,11 @@ This hostspot command enable by default a hostspot running over WiFi, and uses t
 ### Hostspot creation:
 
 ```bash
-nmcli con add type wifi ifname wlan0 con-name Hostspot autoconnect yes ssid Hostspot
-nmcli con modify Hostspot 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
-nmcli con modify Hostspot wifi-sec.key-mgmt wpa-psk
-nmcli con modify Hostspot wifi-sec.psk "veryveryhardpassword1234"
-nmcli con up Hostspot
+nmcli con add type wifi ifname wlan0 con-name Hotspot autoconnect yes ssid Hotspot
+nmcli con modify Hotspot 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
+nmcli con modify Hotspot wifi-sec.key-mgmt wpa-psk
+nmcli con modify Hotspot wifi-sec.psk "veryveryhardpassword1234"
+nmcli con up Hotspot
 ```
 
 For more information about these steps, please follow the next [thread](https://gist.github.com/narate/d3f001c97e1c981a59f94cd76f041140)
@@ -23,7 +23,7 @@ For more information about these steps, please follow the next [thread](https://
 
 Please see this [guide](https://support.nordvpn.com/hc/en-us/articles/20226600447633-How-to-log-in-to-NordVPN-on-Linux-devices-without-a-GUI).
 
-After the nordvpn installation, if you want normal access to your RaspberryPi, you should need add somo ports, like this:
+After the nordvpn installation, if you want normal access to your RaspberryPi, you should need add some ports, like this:
 
 ```bash
 nordvpn whitelist add port 22
@@ -34,6 +34,34 @@ and, if you want enable the VPN for instance with your Hostspot network, you sho
 
 ```bash
 nordvpn add subnet 10.42.0.0/24
+```
+
+The settings on nordvpn should be like this:
+
+```python
+$ nordvpn settings
+Technology: NORDLYNX
+Firewall: enabled
+Firewall Mark: 0xe1f1
+Routing: enabled
+Analytics: enabled
+Kill Switch: disabled
+Threat Protection Lite: disabled
+Notify: enabled
+Tray: enabled
+Auto-connect: disabled
+IPv6: disabled
+Meshnet: disabled
+DNS: disabled
+LAN Discovery: disabled
+Virtual Location: enabled
+Post-quantum VPN: disabled
+Allowlisted ports:
+       22 (UDP|TCP)
+       67 (UDP|TCP)
+       80 (UDP|TCP)
+Allowlisted subnets:
+	10.42.0.0/24
 ```
 
 ### Pilauncher config:
@@ -76,5 +104,4 @@ VPN:
     cmd: /home/pi/bin/vpnstatus
   Back:
     cmd: back
-
 ```
